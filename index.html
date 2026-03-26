@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For My Favorite Person ❤️</title>
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Montserrat:wght@300;500;700&display=swap" rel="stylesheet">
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            /* Sweet & Soft Gradient Background */
+            background: linear-gradient(135deg, #fff5f8 0%, #ffdde1 50%, #ee9ca7 100%);
+            background-attachment: fixed;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* Decorative background symbols for a "sweet" vibe */
+        body::before {
+            content: "🌸 ✨ 💖 🌸";
+            position: absolute;
+            top: 5%;
+            left: 5%;
+            font-size: 2rem;
+            opacity: 0.3;
+            animation: float 4s infinite ease-in-out;
+        }
+
+        body::after {
+            content: "✨ 🍭 🎀 ✨";
+            position: absolute;
+            bottom: 5%;
+            right: 5%;
+            font-size: 2rem;
+            opacity: 0.3;
+            animation: float 5s infinite ease-in-out reverse;
+        }
+
+        /* Flying Plane (Outside Card) */
+        .plane-outside {
+            position: absolute;
+            top: 5%;
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            animation: flyIn 2.5s ease-out forwards;
+            z-index: 5;
+        }
+
+        @keyframes flyIn {
+            0% { transform: translateX(-200%) rotate(10deg); }
+            100% { transform: translateX(0) rotate(0deg); }
+        }
+
+        /* Static Plane (Inside Card) */
+        .plane-inside {
+            width: 70px;
+            margin-bottom: 15px;
+            animation: float 2s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(-3deg); }
+            50% { transform: translateY(-12px) rotate(3deg); }
+        }
+
+        .screen {
+            display: none;
+            width: 95%;
+            max-width: 400px;
+            text-align: center;
+            animation: fadeIn 0.8s ease-out;
+            z-index: 10;
+        }
+
+        .screen.active { display: block; }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 35px 25px;
+            border-radius: 40px;
+            /* Pinkish Glow Shadow */
+            box-shadow: 0 20px 60px rgba(216, 27, 96, 0.2);
+            position: relative;
+            min-height: 480px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            border: 2px solid #ffffff;
+            backdrop-filter: blur(5px);
+        }
+
+        h2 { 
+            color: #c2185b; 
+            margin-bottom: 20px; 
+            font-family: 'Great Vibes', cursive; 
+            font-size: 3rem;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.05);
+        }
+
+        .next-btn {
+            background: linear-gradient(135deg, #ff80ab, #f06292);
+            color: white;
+            border: none;
+            padding: 16px;
+            border-radius: 50px;
+            cursor: pointer;
+            margin-top: 25px;
+            font-weight: 700;
+            font-size: 0.9rem;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            width: 100%;
+            box-shadow: 0 4px 15px rgba(240, 98, 146, 0.3);
+            transition: 0.3s ease;
+        }
+
+        .next-btn:active { transform: scale(0.98); }
+
+        .sticky-container {
+            display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-top: 15px; width: 100%;
+        }
+        
+        .photo-frame { 
+            background: white; padding: 6px 6px 18px 6px; border: 1px solid #eee;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            transition: 0.3s;
+        }
+        .photo-frame:hover { transform: scale(1.05); }
+
+        .photo-frame img { 
+            width: 100%; 
+            height: 110px; 
+            object-fit: contain; 
+            border-radius: 2px;
+        }
+
+        .special-wish-img {
+            width: 100%;
+            border-radius: 20px;
+            border: 5px solid #fff;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+        }
+
+        .note { 
+            padding: 12px; 
+            border-radius: 12px; 
+            font-size: 0.85rem; 
+            font-weight: 700; 
+            letter-spacing: 0.5px;
+        }
+        .pink { background: #fce4ec; color: #880e4f; }
+        .blue { background: #e3f2fd; color: #0d47a1; }
+        .yellow { background: #fffde7; color: #f57f17; }
+
+        .particle { position: absolute; animation: fall 3s linear forwards; z-index: 1; font-size: 1.5rem; }
+        @keyframes fall {
+            0% { transform: translateY(-50px) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(600px) rotate(360deg); opacity: 0; }
+        }
+
+    </style>
+</head>
+<body>
+
+    <div style="position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: radial-gradient(circle, transparent 30%, rgba(255,255,255,0.3) 100%); pointer-events: none; z-index: 2;"></div>
+
+    <audio id="bdayAudio">
+        <source src="birthday.mp3" type="audio/mpeg">
+    </audio>
+
+    <div id="planeContainer" class="plane-outside">
+        <img src="plane.gif" width="120">
+    </div>
+
+    <div id="screen1" class="screen active">
+        <div class="card">
+            <img src="plane.gif" class="plane-inside">
+            <p style="font-weight: 500; color: #ad1457; letter-spacing: 1px;">PREPARING YOUR SURPRISE...</p>
+            <div style="background: #fce4ec; height: 6px; width: 80%; border-radius: 10px; margin: 20px 0; overflow:hidden;">
+                <div style="width:100%; height:100%; background: #f06292; animation: load 3s ease-in-out;"></div>
+            </div>
+            <button class="next-btn" id="startBtn">Open Gift ✨</button>
+        </div>
+    </div>
+
+    <div id="screen2" class="screen">
+        <div class="card">
+            <h2>For My Mama 💌</h2>
+            <div class="sticky-container">
+                <div class="note pink">Best Mom! 🌎</div>
+                <div class="note blue">Master Chef 🍲</div>
+                <div class="note yellow">Superwoman 💪</div>
+                <div class="note pink">My Everything 💖</div>
+            </div>
+            <button class="next-btn" onclick="nextScreen(3)">Our Memories 📸</button>
+        </div>
+    </div>
+
+    <div id="screen3" class="screen">
+        <div class="card">
+            <h2 style="font-size: 2.5rem;">Sweet Memories</h2>
+            <div class="sticky-container">
+                <div class="photo-frame"><img src="mama papa.jpeg"></div>
+                <div class="photo-frame" style="transform: rotate(3deg);"><img src="valima.jpeg"></div>
+                <div class="photo-frame" style="transform: rotate(-2deg);"><img src="p.jpeg"></div>
+                <div class="photo-frame"><img src="both.jpeg"></div>
+            </div>
+            <button class="next-btn" onclick="nextScreen(4)">A Special Message 💖</button>
+        </div>
+    </div>
+
+    <div id="screen4" class="screen">
+        <div class="card">
+            <h2>From My Heart</h2>
+            <img src="wishing.jpg" class="special-wish-img">
+            <button class="next-btn" onclick="nextScreen(5)">Celebrate! 🎉</button>
+        </div>
+    </div>
+
+    <div id="screen5" class="screen">
+        <div class="card" id="celebrationCard">
+            <h2 style="font-size: 3.5rem; line-height: 1;">Happy Birthday to you !</h2>
+            <img src="cake.gif" width="160" style="margin: 15px 0; border-radius: 15px;">
+            <p style="color: #ad1457; font-weight: 700; font-size: 1.1rem;">I Love You Always & Forever ❤️</p>
+            <button class="next-btn" onclick="location.reload()">Start Again 🔄</button>
+        </div>
+    </div>
+
+    <script>
+        const audio = document.getElementById("bdayAudio");
+        const startBtn = document.getElementById("startBtn");
+
+        startBtn.addEventListener("click", function() {
+            audio.play().catch(e => console.log("Audio play blocked"));
+            nextScreen(2);
+        });
+
+        function nextScreen(num) {
+            document.querySelectorAll(".screen").forEach(s => s.classList.remove("active"));
+            document.getElementById("screen" + num).classList.add("active");
+            
+            if(num > 1) {
+                document.getElementById('planeContainer').style.display = 'none';
+            }
+
+            if(num === 5) {
+                setInterval(createParticles, 400);
+            }
+        }
+
+        function createParticles() {
+            const card = document.getElementById('celebrationCard');
+            if(!card) return;
+            const p = document.createElement('div');
+            p.className = 'particle';
+            const icons = ['❤️', '✨', '🌸', '🎂', '🎈'];
+            p.innerHTML = icons[Math.floor(Math.random() * icons.length)];
+            p.style.left = Math.random() * 90 + '%';
+            p.style.top = '-20px';
+            card.appendChild(p);
+            setTimeout(() => p.remove(), 3000);
+        }
+    </script>
+</body>
+</html>

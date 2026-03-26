@@ -1,0 +1,58 @@
+.birthday-theme {
+    background: #fff5f8;
+    border: 2px dashed #ff80ab;
+}
+
+.mom-title {
+    color: #d81b60;
+    font-family: 'Cursive', sans-serif;
+    margin-bottom: 5px;
+}
+
+.subtitle {
+    font-size: 0.9rem;
+    color: #888;
+    margin-bottom: 20px;
+}
+
+/* Container for all notes */
+.sticky-container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 15px;
+    padding: 10px;
+}
+
+/* Base Sticky Note Style */
+.sticky-note {
+    width: 130px;
+    min-height: 100px;
+    padding: 15px;
+    font-size: 0.85rem;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 5px 5px 10px rgba(0,0,0,0.1);
+    transition: transform 0.3s ease;
+}
+
+.sticky-note:hover {
+    transform: scale(1.1) rotate(0deg) !important;
+    z-index: 10;
+}
+
+/* Colors and Rotations for messy look */
+.note-pink   { background: #ffcdd2; transform: rotate(-3deg); }
+.note-blue   { background: #bbdefb; transform: rotate(4deg); }
+.note-yellow { background: #fff9c4; transform: rotate(-2deg); }
+.note-green  { background: #c8e6c9; transform: rotate(5deg); }
+.note-purple { background: #e1bee7; transform: rotate(-4deg); }
+.note-orange { background: #ffe0b2; transform: rotate(2deg); }
+
+.sticky-note p {
+    margin: 0;
+    color: #333;
+    line-height: 1.4;
+}
